@@ -42,5 +42,4 @@ public abstract class Parcel {
     public double calculateDeliveryCost() {
         return weight * baseCost;
     }
-
 }

@@ -24,11 +24,4 @@ public class ParcelBox<T extends Parcel> {
             }
         }
 
-        public int getMaxBoxWeight() {
-            return MAX_BOX_WEIGHT;
-        }
-
-        public int getCurrentBoxWeight() {
-            return currentBoxWeight;
-        }
 }

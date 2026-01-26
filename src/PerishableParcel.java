@@ -7,7 +7,6 @@ public class PerishableParcel extends Parcel {
         this.timeToLive = timeToLive;
     }
 
-
     public boolean isExpired(int currentDay) {
         return currentDay > (getSendDay() + timeToLive);
     }

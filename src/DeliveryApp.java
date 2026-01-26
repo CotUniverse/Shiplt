@@ -61,30 +61,36 @@ public class DeliveryApp {
             printParcelTypes();
             int parcelType = Integer.parseInt(scanner.nextLine());
 
-            if (parcelType == 1) {
-                standartParcelBox.addParcel(new StandartParcel(description, weight, deliveryAddress, sendDay));
-                allParcels.add(new StandartParcel(description, weight, deliveryAddress, sendDay));
-            } else if (parcelType == 2) {
-                if (fragileParcelBox.getCurrentBoxWeight() <= fragileParcelBox.getMaxBoxWeight()) {
-                    fragileParcelBox.addParcel(new FragileParcel(description, weight, deliveryAddress, sendDay));
-                    allParcels.add(new FragileParcel(description, weight, deliveryAddress, sendDay));
-                    trackableParcels.add(new FragileParcel(description, weight, deliveryAddress, sendDay));
-                    printStatus();
-                } else {
-                    System.out.println("Достигнут максимальный вес коробки!");
+            switch (parcelType) {
+                case 1 ->
+                        addParcelToLists(new StandartParcel(description, weight, deliveryAddress, sendDay), parcelType);
+                case 2 ->
+                        addParcelToLists(new FragileParcel(description, weight, deliveryAddress, sendDay), parcelType);
+                case 3 -> {
+                    System.out.println("Введите срок годности в днях");
+                    int timeToLive = Integer.parseInt(scanner.nextLine());
+                    addParcelToLists(new PerishableParcel(description, weight, deliveryAddress,
+                            sendDay, timeToLive), parcelType);
                 }
-            } else if (parcelType == 3) {
-                System.out.println("Введите срок годности в днях");
-                //сюда можно запихнуть проверку на срок годности в виде метода. Сам метод реалтзовать ниже
-                int timeToLive = Integer.parseInt(scanner.nextLine());
-                perishableParcelBox.addParcel(new PerishableParcel(description, weight, deliveryAddress, sendDay,
-                        timeToLive));
-                allParcels.add(new PerishableParcel(description, weight, deliveryAddress, sendDay, timeToLive));
-            } else {
-                System.out.println("Введите указанные типы посылки");
+                default -> System.out.println("Введите указанные типы посылки");
             }
         } catch (Exception e) {
             System.out.println("Неверный ввод");
+        }
+    }
+
+    private static <T extends Parcel> void addParcelToLists(T parcel, int parcelType) {
+        if (parcelType == 1) {
+            standartParcelBox.addParcel((StandartParcel) parcel);
+            allParcels.add(parcel);
+        } else if (parcelType == 2) {
+            fragileParcelBox.addParcel((FragileParcel) parcel);
+            allParcels.add(parcel);
+            trackableParcels.add((FragileParcel) parcel);
+            printStatus();
+        } else if (parcelType == 3) {
+            perishableParcelBox.addParcel((PerishableParcel) parcel);
+            allParcels.add(parcel);
         }
     }
 
