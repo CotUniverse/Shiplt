@@ -5,8 +5,8 @@ import java.util.ArrayList;
 public class DeliveryApp {
 
     private static final Scanner scanner = new Scanner(System.in);
-    private static List<Parcel> allParcels = new ArrayList<>();
-    private static List<Trackable> trackableParcels = new ArrayList<>();
+    private static final List<Parcel> allParcels = new ArrayList<>();
+    private static final List<Trackable> trackableParcels = new ArrayList<>();
     static ParcelBox<FragileParcel> fragileParcelBox = new ParcelBox<>(10);
     static ParcelBox<StandartParcel> standartParcelBox = new ParcelBox<>(10);
     static ParcelBox<PerishableParcel> perishableParcelBox = new ParcelBox<>(10);
@@ -85,7 +85,7 @@ public class DeliveryApp {
         PerishableParcel parcel = new PerishableParcel(description, weight, deliveryAddress,
                 sendDay, timeToLive);
 
-        if (!parcel.isExpired(currentDay)) {
+        if (parcel.isExpired(currentDay)) {
             System.out.println("Поысылка не испортилась");
             addParcelToLists(parcel, parcelType);
         } else {
