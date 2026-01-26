@@ -7,9 +7,9 @@ public class DeliveryApp {
     private static final Scanner scanner = new Scanner(System.in);
     private static List<Parcel> allParcels = new ArrayList<>();
     private static List<Trackable> trackableParcels = new ArrayList<>();
-    static ParcelBox<FragileParcel> fragileParcelBox = new ParcelBox<>();
-    static ParcelBox<StandartParcel> standartParcelBox = new ParcelBox<>();
-    static ParcelBox<PerishableParcel> perishableParcelBox = new ParcelBox<>();
+    static ParcelBox<FragileParcel> fragileParcelBox = new ParcelBox<>(10);
+    static ParcelBox<StandartParcel> standartParcelBox = new ParcelBox<>(10);
+    static ParcelBox<PerishableParcel> perishableParcelBox = new ParcelBox<>(10);
 
     public static void main(String[] args) {
 
@@ -55,7 +55,7 @@ public class DeliveryApp {
             System.out.println("Введите адресс посылки");
             String deliveryAddress = scanner.nextLine();
 
-            System.out.println("Введите месяц отправления посылки");
+            System.out.println("Введите номер дня отправления посылки");
             int sendDay = Integer.parseInt(scanner.nextLine());
 
             printParcelTypes();
@@ -66,16 +66,30 @@ public class DeliveryApp {
                         addParcelToLists(new StandartParcel(description, weight, deliveryAddress, sendDay), parcelType);
                 case 2 ->
                         addParcelToLists(new FragileParcel(description, weight, deliveryAddress, sendDay), parcelType);
-                case 3 -> {
-                    System.out.println("Введите срок годности в днях");
-                    int timeToLive = Integer.parseInt(scanner.nextLine());
-                    addParcelToLists(new PerishableParcel(description, weight, deliveryAddress,
-                            sendDay, timeToLive), parcelType);
-                }
+                case 3 -> sendParcelIfNotExpired(description, weight, deliveryAddress, sendDay, parcelType);
                 default -> System.out.println("Введите указанные типы посылки");
             }
         } catch (Exception e) {
             System.out.println("Неверный ввод");
+        }
+    }
+
+    private static void sendParcelIfNotExpired(String description, double weight, String deliveryAddress,
+                                               int sendDay, int parcelType) {
+        System.out.println("Введите срок годности в днях");
+        int timeToLive = Integer.parseInt(scanner.nextLine());
+
+        System.out.println("Введите текущий день продукта");
+        int currentDay = Integer.parseInt(scanner.nextLine());
+
+        PerishableParcel parcel = new PerishableParcel(description, weight, deliveryAddress,
+                sendDay, timeToLive);
+
+        if (!parcel.isExpired(currentDay)) {
+            System.out.println("Поысылка не испортилась");
+            addParcelToLists(parcel, parcelType);
+        } else {
+            System.out.println("Посылка испортилась");
         }
     }
 

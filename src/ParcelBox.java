@@ -2,19 +2,21 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class ParcelBox<T extends Parcel> {
-        private static final int MAX_BOX_WEIGHT = 10;
-        private int currentBoxWeight = 0;
+        private final double maxBoxWeight;
+        private double currentBoxWeight;
         private List<T> parcelBox = new ArrayList<>();
 
-        public ParcelBox() {
-            currentBoxWeight++;
+        public ParcelBox(double maxBoxWeight) {
+            this.maxBoxWeight = maxBoxWeight;
         }
 
         public void addParcel(T newParcel) {
-            if (currentBoxWeight <= MAX_BOX_WEIGHT) {
+            currentBoxWeight += newParcel.getWeight();
+            if (currentBoxWeight <= maxBoxWeight) {
                 parcelBox.add(newParcel);
+                System.out.println(currentBoxWeight);
             } else {
-                System.out.println("Превышен лимит коробки.");
+                System.out.println("Посылку добавить нельзя. Коробка переполнена.");
             }
         }
 
